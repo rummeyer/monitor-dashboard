@@ -6,6 +6,8 @@ adheres to [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-24
+
 - A tab for the dashboard of
   [Raspberry Monitor](https://github.com/rummeyer/homebridge-raspberry-monitor).
 - On a phone, the tab chosen scrolls into view.
@@ -18,5 +20,6 @@ adheres to [semantic versioning](https://semver.org/spec/v2.0.0.html).
   A dashboard that does not answer has no tab.
 - Only the home network gets an answer; anyone else gets 403 Forbidden.
 
-[Unreleased]: https://github.com/rummeyer/monitor-dashboard/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/rummeyer/monitor-dashboard/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/rummeyer/monitor-dashboard/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/rummeyer/monitor-dashboard/releases/tag/v0.1.0
