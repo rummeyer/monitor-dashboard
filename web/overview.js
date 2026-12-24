@@ -41,6 +41,15 @@
     }
   };
 
+  /** The chosen tab in the middle, as far as it goes, where the tabs are wider than the window. */
+  function reveal(nav) {
+    const link = nav?.querySelector('[aria-current="page"]');
+    if (link) {
+      const [tab, room] = [link.getBoundingClientRect(), nav.getBoundingClientRect()];
+      nav.scrollLeft += tab.left + tab.width / 2 - (room.left + room.width / 2);
+    }
+  }
+
   /** Shows a tab by its id, the first for one there is none of. */
   function show(id) {
     const entry = shown.get(id) ?? shown.get(tabs[0].id);
@@ -59,6 +68,7 @@
     if (location.hash.slice(1) !== current) {
       history.replaceState(null, '', `#${current}`);
     }
+    reveal(frameDocument(entry.frame)?.querySelector('.overview-tabs'));
     mirror(entry.frame);
   }
 
@@ -111,6 +121,7 @@
     } else {
       doc.body.prepend(nav);
     }
+    reveal(nav);
   }
 
   /** A look switched in one dashboard, switched in the others too. */
@@ -182,6 +193,7 @@
     }
     show(current);
     window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+    window.addEventListener('resize', () => reveal(frameDocument(shown.get(current).frame)?.querySelector('.overview-tabs')));
   }
 
   start();

@@ -6,6 +6,10 @@ adheres to [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- A tab for the dashboard of
+  [Raspberry Monitor](https://github.com/rummeyer/homebridge-raspberry-monitor).
+- On a phone, the tab chosen scrolls into view.
+
 ## [0.1.0] — 2026-11-02
 
 - The dashboards of Appliance Monitor, Synology Monitor and Connection

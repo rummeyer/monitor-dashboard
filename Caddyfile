@@ -1,5 +1,5 @@
-# Monitor Dashboard: the dashboards of Appliance Monitor, Synology Monitor and
-# Connection Monitor on one page, a tab each, at http://<this machine>/.
+# Monitor Dashboard: the dashboards of Appliance Monitor, Synology Monitor,
+# Connection Monitor and Raspberry Monitor on one page, a tab each, at http://<this machine>/.
 #
 # Each dashboard is passed through under a path of its own, so that all of
 # them and the page come from one address. Their ports are the plugins'
@@ -42,6 +42,13 @@
 		redir /connection /connection/
 		handle_path /connection/* {
 			reverse_proxy localhost:8584
+		}
+
+		redir /raspberry /raspberry/
+		handle_path /raspberry/* {
+			reverse_proxy localhost:8585 {
+				header_down Content-Security-Policy "frame-ancestors 'none'" "frame-ancestors 'self'"
+			}
 		}
 
 		root * /var/www/monitor-dashboard
